@@ -1,0 +1,6 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Plan for upgrading GeminiPrompt to a Premium UI Overlay.\n- **Goal**: Replace instant text-replacement with a feature-rich modal inspired by PrettyPrompt.\n- **Features**:\n  - In-page Modal Overlay (appearing over ChatGPT/Gemini).\n  - Tabs: Original vs Improved.\n  - Diff view or clear distinct text areas.\n  - 'Insert' button to place text back into the chat.\n  - 'Copy' button.\n  - Modern CSS (Glassmorphism, Shadows, Rounded corners).",
+  "updatedAt":  "2026-01-10T17:29:26.311836Z",
+  "version":  "2"
+}

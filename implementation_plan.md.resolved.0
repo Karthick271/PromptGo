@@ -1,0 +1,58 @@
+# Implementation Plan - GeminiPrompt Enhancer
+
+This plan outlines the development of a Chrome Extension that replicates the core functionality of "PrettyPrompt" using the Google Gemini API.
+
+## Goal Description
+Build a "Bring Your Own Key" (BYOK) Chrome Extension that enhances user prompts directly within AI chat interfaces (ChatGPT, Claude, Gemini). The extension will inject a "Magic Wand" or "Rewrite" button that uses the Gemini API to professionally rewrite and optimize the user's raw input.
+
+## User Review Required
+> [!IMPORTANT]
+> **API Key Security**: Since this is a client-side extension, the safest approach for a personal tool is to store the API Key in `chrome.storage.local`. The user will need to input their own Gemini API Key in the extension popup.
+
+> [!NOTE]
+> **DOM Stability**: The extension relies on the DOM structure of third-party sites (chatgpt.com, claude.ai, etc.). These structures change frequently. This plan assumes current standard selectors, but they may need maintenance.
+
+## Proposed Changes
+
+### Core Architecture
+- **Manifest V3**: Using specific host permissions for the target AI sites.
+- **Settings/Popup**: A simple UI to save the Gemini API Key and customize the "System Prompt" used for rewriting (e.g., "Make it professional", "Make it creative").
+
+### Content Scripts
+Grouped by target platform. The core logic handles:
+1.  Detecting the main query input textarea.
+2.  Injecting a floating "Sparkle/Rewrite" button inside or near the input.
+3.  Reading text -> Sending to background -> Receiving optimized text -> Replacing input value.
+
+#### [NEW] [content_script_chatgpt.js](file:///content_script_chatgpt.js)
+- Specific selectors for `chatgpt.com`.
+- Observer to handle dynamic navigation (SPA).
+
+#### [NEW] [content_script_claude.js](file:///content_script_claude.js)
+- Specific selectors for `claude.ai`.
+
+#### [NEW] [content_script_gemini.js](file:///content_script_gemini.js)
+- Specific selectors for `gemini.google.com`.
+
+### Background Service
+#### [NEW] [background.js](file:///background.js)
+- Handles the actual API call to Google Gemini to avoid CORS issues (though Gemini API supports CORS, keeping logic central is cleaner).
+- Manages the prompt engineering logic (e.g. wrapping the user's text in: "Act as a prompt engineer. Rewrite this...").
+
+### UI/Popup
+#### [NEW] [popup.html](file:///popup.html)
+#### [NEW] [popup.js](file:///popup.js)
+- Input field for Gemini API Key.
+- Status indicator for validity.
+
+## Verification Plan
+
+### Manual Verification
+1.  **Install Extension**: Load unpacked extension.
+2.  **Configure**: Open popup, enter a valid Gemini API Key.
+3.  **Test ChatGPT**:
+    - Go to chatgpt.com.
+    - Type "write code for snake game".
+    - Click the injected "Magic Wand" button.
+    - Verify text changes to a more detailed prompt (e.g., "Write a complete Python script for the Snake game using the Pygame library...").
+4.  **Test Claude/Gemini**: Repeat for other platforms.

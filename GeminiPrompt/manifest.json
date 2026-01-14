@@ -1,0 +1,46 @@
+{
+    "manifest_version": 3,
+    "name": "PromptGo - AI Prompt Enhancer",
+    "version": "1.0.0",
+    "description": "Enhance your prompts just like PrettyPrompt using your own Gemini API Key.",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://aistudio.google.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup/index.html",
+        "default_title": "GeminiPrompt Settings"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://chatgpt.com/*",
+                "*://claude.ai/*",
+                "*://gemini.google.com/*",
+                "*://aistudio.google.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    }
+}

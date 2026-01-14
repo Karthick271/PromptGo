@@ -1,0 +1,47 @@
+# Implementation Plan - GeminiPrompt Enhancer
+
+> [!NOTE]
+> **Status Update**: Reference code analysis showed minified files. Pivoting to a more robust "Smart Input Detection" strategy that works across ChatGPT, Claude, and Gemini without relying on fragile CSS class names.
+
+## Goal Description
+Build a "Bring Your Own Key" (BYOK) Chrome Extension that enhances user prompts directly within AI chat interfaces. The extension will identify the main chat input and inject a "Rewrite" button.
+
+## User Review Required
+> [!IMPORTANT]
+> **Files Location**: The extension will be built in `C:\Users\nrkka\.gemini\antigravity\brain\ccbdaf4b-a543-44b3-a630-9581a7cb6e60\GeminiPrompt`. You will need to **move this folder** to your extensions location and "Load Unpacked" from there.
+
+## Proposed Changes
+
+### Structure
+Files will be created in `.../GeminiPrompt/`.
+
+### [NEW] [manifest.json](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/manifest.json)
+- Manifest V3.
+- Permissions: `storage`, `activeTab`.
+- Host Permissions: `*://chatgpt.com/*`, `*://claude.ai/*`, `*://gemini.google.com/*`, `*://aistudio.google.com/*`.
+
+### [NEW] [content.js](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/content.js)
+- **Smart Detection**: Runs a loop (Observer + Interval) to find `textarea` or `div[contenteditable="true"]` that looks like a main chat input.
+- **Injection**: Adds a small, non-intrusive "✨" button overlaying the right side of the input box.
+- **Event Handling**: On click, captures text -> Sends to background -> Replaces text with response.
+
+### [NEW] [background.js](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/background.js)
+- Listen for `REWRITE_PROMPT` message.
+- Fetch API Key from `chrome.storage.local`.
+- Call Gemini API (generateContent) with a specialized system instruction.
+- Return result.
+
+### [NEW] [popup/index.html](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/popup/index.html)
+### [NEW] [popup/popup.js](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/popup/popup.js)
+- Settings UI:
+    - Gemini API Key input.
+    - Save button.
+    - Status check.
+
+### [NEW] [styles.css](file:///C:/Users/nrkka/.gemini/antigravity/brain/ccbdaf4b-a543-44b3-a630-9581a7cb6e60/GeminiPrompt/styles.css)
+- Styling for the injected button (position absolute, z-index high, transparent/hover effects).
+
+## Verification Plan
+1.  **Load Extension**: User loads the unlocked folder.
+2.  **Setup**: Enter Gemini API Key in popup.
+3.  **Test**: Open ChatGPT, verify "✨" button appears on input. Type "test", click button, verify rewrite.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>GeminiPrompt Settings</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      width: 340px;
+      padding: 0;
+      margin: 0;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    
+    .header {
+      background: #fff;
+      padding: 16px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .brand-icon {
+      font-size: 20px;
+    }
+    
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      box-sizing: border-box;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #334155;
+      background: white;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    
+    .help-text {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+    }
+    
+    button:hover {
+      box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+      transform: translateY(-1px);
+    }
+    
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+      font-weight: 500;
+    }
+    .status.success { color: #10b981; }
+    .status.error { color: #ef4444; }
+    
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 16px;
+      background: #f8fafc;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+    
+    .footer a {
+      color: #6366f1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.1s;
+    }
+    
+    .footer a:hover {
+      color: #7c3aed;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand-icon">✨</div>
+    <h2>PromptGo</h2>
+  </div>
+  
+  <div class="container">
+    <div class="input-group">
+      <label for="apiKey">Gemini API Key</label>
+      <input type="password" id="apiKey" placeholder="AIzaSy...">
+      <div class="help-text">Your key is stored locally in Chrome.</div>
+    </div>
+
+    <div class="input-group">
+      <label for="modelName">Auto-Fix Model</label>
+      <input type="text" id="modelName" value="gemini-1.5-flash" placeholder="gemini-1.5-flash">
+      <div class="help-text">Extension will auto-update this if it breaks.</div>
+    </div>
+
+    <div class="input-group">
+      <label for="systemPrompt">Persona</label>
+      <input type="text" id="systemPrompt" placeholder="Act as a senior prompt engineer...">
+    </div>
+
+    <button id="saveBtn">Save Configuration</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="footer">
+    Need a key? <a href="https://aistudio.google.com/app/apikey" target="_blank">Get it from Google AI Studio</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
